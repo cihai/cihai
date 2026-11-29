@@ -56,12 +56,14 @@ friends. Third-party packages may use `from x import y`.
 Type-check:
 
 ```console
-$ uv run mypy .
+$ uv run ty check --error-on-warning
 ```
 
-`[tool.mypy]` sets `strict = true`. It also scopes a bare `uv run mypy` to
-`src/` and `tests/` only; CI's explicit `uv run mypy .` also reaches
-`docs/conf.py` and `examples/`. Run the CI form.
+ty checks the package, tests, examples, Sphinx configuration, and root
+fixtures. Ruff requires parameter and return annotations. The local type
+check targets Python 3.11. CI checks both Python 3.11
+and 3.15 with the matching interpreter and language target. Run
+`just watch-ty` to repeat the check as files change.
 
 Test:
 

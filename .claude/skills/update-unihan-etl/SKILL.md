@@ -186,7 +186,7 @@ Adapt imports, type annotations, function calls, and error handling to match the
 ### 3c. Run type checking and tests
 
 ```bash
-uv run mypy
+uv run ty check --error-on-warning
 uv run pytest
 ```
 
@@ -297,7 +297,7 @@ docs(CHANGES) Bump unihan-etl v<old> -> v<new>
 ```bash
 uv run ruff format .
 uv run ruff check . --fix --show-fixes
-uv run mypy
+uv run ty check --error-on-warning
 uv run pytest
 ```
 
@@ -341,7 +341,7 @@ See unihan-etl CHANGES: https://unihan-etl.git-pull.com/history.html#unihan-etl-
 ## Test plan
 
 - [ ] `uv run pytest` passes
-- [ ] `uv run mypy` passes
+- [ ] `uv run ty check --error-on-warning` passes
 - [ ] `uv run ruff check .` passes
 EOF
 )"
