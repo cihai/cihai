@@ -6,6 +6,7 @@ using the ``test_config.yml``.
 
 from __future__ import annotations
 
+import importlib.metadata
 import typing as t
 
 import cihai
@@ -19,7 +20,7 @@ if t.TYPE_CHECKING:
 
 def test_cihai_version() -> None:
     """Test cihai.__version__ returns current version."""
-    assert cihai.__version__
+    assert cihai.__version__ == importlib.metadata.version("cihai")
 
 
 def test_config_defaults() -> None:
@@ -35,16 +36,14 @@ def test_config_dict_args() -> None:
 
     app = Cihai({"hello": expected})
 
-    result = app.config["hello"]  # type: ignore
-
-    assert result == expected
+    assert ("hello", expected) in app.config.items()
 
 
 def test_yaml_config_and_override(test_config_file: str) -> None:
     """Test initialization from config file path."""
     app = Cihai.from_file(test_config_file)
 
-    assert app.config["database"]
+    assert app.config["database"]["url"] == "sqlite:///:memory:"
 
 
 def test_unihan_options(
