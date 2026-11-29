@@ -7,6 +7,7 @@ import logging
 import typing as t
 
 from cihai.core import Cihai
+from cihai.data.unihan.dataset import VariantRow, is_unihan_row
 
 if t.TYPE_CHECKING:
     from cihai.data.unihan.dataset import Unihan
@@ -18,6 +19,7 @@ logging.basicConfig(level=logging.INFO, format="%(message)s")
 def variant_list(unihan: Unihan, field: str) -> None:
     """Return a list of variants for a CJK character."""
     for char in unihan.with_fields([field]):
+        assert is_unihan_row(char) and isinstance(char, VariantRow)
         log.info(f"Character: {char.char}")
         for var in char.untagged_vars(field):
             log.info(var)

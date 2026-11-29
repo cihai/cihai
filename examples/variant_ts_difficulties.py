@@ -6,6 +6,7 @@ from __future__ import annotations
 import logging
 
 from cihai.core import Cihai
+from cihai.data.unihan.dataset import VariantRow, is_unihan_row
 
 log = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -33,6 +34,7 @@ def run(unihan_options: dict[str, object] | None = None) -> None:
     log.info("3.7.1 bullet 4")
 
     for char in c.unihan.with_fields(["kTraditionalVariant", "kSimplifiedVariant"]):
+        assert is_unihan_row(char) and isinstance(char, VariantRow)
         log.info(f"Character: {char.char}")
         trad = set(char.untagged_vars("kTraditionalVariant"))
         simp = set(char.untagged_vars("kSimplifiedVariant"))

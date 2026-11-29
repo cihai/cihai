@@ -6,7 +6,7 @@ import typing as t
 
 from cihai import extend
 from cihai.core import Cihai
-from cihai.data.unihan.dataset import Unihan, UnihanVariants
+from cihai.data.unihan.dataset import Unihan, UnihanVariants, VariantRow, is_unihan_row
 
 if t.TYPE_CHECKING:
     from collections.abc import Generator
@@ -77,30 +77,55 @@ def test_add_dataset_unihan(unihan_options: dict[str, object]) -> None:
 
     char = first_glyph.char
     kdef_query = c.unihan.lookup_char(char=char).first()
-    assert kdef_query is not None
+    assert is_unihan_row(kdef_query)
     assert kdef_query.kDefinition == first_glyph.kDefinition
 
     char_query = c.unihan.reverse_char(hints=[first_glyph.kDefinition]).first()
-    assert char_query is not None
+    assert is_unihan_row(char_query)
 
     assert char_query.char == char, "works with list of column value matches"
 
     reverse_query = c.unihan.reverse_char(hints=first_glyph.kDefinition).first()
 
-    assert reverse_query is not None
+    assert is_unihan_row(reverse_query)
 
     assert reverse_query.char == char, "works with strings"
 
+    assert not isinstance(kdef_query, VariantRow)
     c.unihan.add_plugin(UnihanVariants, "variants")
     assert hasattr(c.unihan, "variants")
 
     def variant_list(
         field: str,
-    ) -> Generator[tuple[Unihan, list[str]], str, None]:
+    ) -> Generator[tuple[VariantRow, list[str]], str, None]:
         for char in c.unihan.with_fields([field]):
+            assert isinstance(char, VariantRow)
             yield (char, list(char.untagged_vars(field)))
 
     result = dict(variant_list("kZVariant"))
 
     assert len(result.values()) > 0
     assert len(result.keys()) > 0
+
+
+def test_reflected_row_field_types() -> None:
+    """Custom tables can store a number or a string under the same column name."""
+    c = Cihai({"database": {"url": "sqlite:///:memory:"}})
+    try:
+        with c.sql.engine.begin() as connection:
+            connection.exec_driver_sql(
+                "CREATE TABLE Unihan (char PRIMARY KEY, kDefinition TEXT)"
+            )
+            connection.exec_driver_sql(
+                "INSERT INTO Unihan VALUES ('字', NULL), (12, 'n')"
+            )
+        c.sql.reflect_db()
+
+        glyph = c.unihan.lookup_char("字").one()
+        assert is_unihan_row(glyph)
+        assert glyph.kDefinition is None
+        number = c.unihan.with_fields(["kDefinition"]).one()
+        assert not is_unihan_row(number)
+    finally:
+        c.sql.session.close()
+        c.sql.engine.dispose()

@@ -6,6 +6,8 @@ import typing as t
 from collections.abc import Callable, Iterator
 
 from sqlalchemy import or_
+from sqlalchemy.ext.automap import AutomapBase
+from sqlalchemy.orm import class_mapper
 from sqlalchemy.sql.schema import Column
 
 from cihai.conversion import parse_untagged, parse_vars
@@ -16,6 +18,33 @@ from . import bootstrap
 if t.TYPE_CHECKING:
     from sqlalchemy.orm.query import Query
     from sqlalchemy.sql.schema import Table
+
+
+class UnihanRow(t.Protocol):
+    """Character and definition fields on rows from the bundled Unihan schema."""
+
+    char: str
+    kDefinition: str | None
+
+
+def is_unihan_row(row: AutomapBase | None, /) -> t.TypeGuard[UnihanRow]:
+    """Check the standard character and definition fields on a reflected row."""
+    return isinstance(getattr(row, "char", None), str) and isinstance(
+        getattr(row, "kDefinition", ...), str | None
+    )
+
+
+@t.runtime_checkable
+class VariantRow(t.Protocol):
+    """Row methods installed by the UnihanVariants plugin."""
+
+    def tagged_vars(self, field: str, /) -> Iterator[tuple[str, str | None]]:
+        """Yield variant characters and their source tags."""
+        ...
+
+    def untagged_vars(self, field: str, /) -> Iterator[str]:
+        """Yield variant characters without their source tags."""
+        ...
 
 
 class Unihan(Dataset, SQLAlchemyMixin):
@@ -40,7 +69,14 @@ class Unihan(Dataset, SQLAlchemyMixin):
         )
         self.sql.reflect_db()  # automap new table created during bootstrap
 
-    def lookup_char(self, char: str) -> Query[Unihan]:
+    def _row_model(self) -> type[AutomapBase]:
+        model = self.sql.base.classes.Unihan
+        if not issubclass(model, AutomapBase):
+            msg = "Expected an automapped Unihan class"
+            raise TypeError(msg)
+        return model
+
+    def lookup_char(self, char: str) -> Query[AutomapBase]:
         """Return character information from datasets.
 
         Parameters
@@ -53,10 +89,10 @@ class Unihan(Dataset, SQLAlchemyMixin):
         :class:`sqlalchemy.orm.query.Query` :
             list of matches
         """
-        Unihan = self.sql.base.classes.Unihan
-        return self.sql.session.query(Unihan).filter_by(char=char)
+        model = self._row_model()
+        return self.sql.session.query(model).filter_by(char=char)
 
-    def reverse_char(self, hints: str | list[str]) -> Query[Unihan]:
+    def reverse_char(self, hints: str | list[str]) -> Query[AutomapBase]:
         """Return QuerySet of objects from SQLAlchemy of results.
 
         Parameters
@@ -72,13 +108,13 @@ class Unihan(Dataset, SQLAlchemyMixin):
         if isinstance(hints, str):
             hints = [hints]
 
-        Unihan = self.sql.base.classes.Unihan
-        columns = Unihan.__table__.columns
-        return self.sql.session.query(Unihan).filter(
+        model = self._row_model()
+        columns = class_mapper(model).local_table.columns
+        return self.sql.session.query(model).filter(
             or_(*[column.contains(hint) for column in columns for hint in hints]),
         )
 
-    def with_fields(self, fields: list[str]) -> Query[Unihan]:
+    def with_fields(self, fields: list[str]) -> Query[AutomapBase]:
         """Return list of characters with information for certain fields.
 
         Parameters
@@ -91,8 +127,8 @@ class Unihan(Dataset, SQLAlchemyMixin):
         :class:`sqlalchemy.orm.query.Query` :
             list of matches
         """
-        Unihan = self.sql.base.classes.Unihan
-        query = self.sql.session.query(Unihan)
+        model = self._row_model()
+        query = self.sql.session.query(model)
         for field in fields:
             query = query.filter(Column(field).isnot(None))
         return query
