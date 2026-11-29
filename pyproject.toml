@@ -50,7 +50,7 @@ include = [
 dependencies = [
   "appdirs",
   "PyYAML~=6.0",
-  "sqlalchemy[mypy]~=2.0",
+  "sqlalchemy~=2.0",
   "unihan-etl~=0.43.0",
 ]
 
@@ -80,10 +80,11 @@ dev = [
   "pytest-cov",
   # Lint
   "ruff>=0.17.3",
-  "mypy",
+  "ty==0.0.113",
   # Annotations
   "types-appdirs",
   "types-colorama",
+  "types-greenlet",
   "types-PyYAML",
 ]
 
@@ -107,11 +108,12 @@ coverage =[
 ]
 lint = [
   "ruff>=0.17.3",
-  "mypy",
+  "ty==0.0.113",
 ]
 typings = [
   "types-appdirs",
   "types-colorama",
+  "types-greenlet",
   "types-PyYAML",
 ]
 
@@ -145,13 +147,17 @@ sphinx-gp-theme = false
 sphinx-ux-autodoc-layout = false
 sphinx-ux-badges = false
 
-[tool.mypy]
-strict = true
-python_version = "3.11"
-files = [
-  "src/",
-  "tests/",
-]
+# Use the pinned checker in CI as soon as it is released.
+ty = false
+
+[tool.ty.environment]
+python-version = "3.11"
+
+[tool.ty.rules]
+dynamic-function-decorator-return = "error"
+missing-type-argument = "error"
+possibly-unresolved-reference = "warn"
+unsound-return = "error"
 
 [tool.ruff]
 target-version = "py311"
@@ -165,6 +171,9 @@ extend-select = [
   "F", # pyflakes
   "I", # isort
   "UP", # pyupgrade
+  # Require parameter and return annotations alongside ty's signature checks.
+  "ANN001", "ANN002", "ANN003",
+  "ANN201", "ANN202", "ANN204", "ANN205", "ANN206",
   "A", # flake8-builtins
   "B", # flake8-bugbear
   "C4", # flake8-comprehensions

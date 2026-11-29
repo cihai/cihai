@@ -2,12 +2,19 @@
   "[markdown][python]": {
     "coc.preferences.formatOnSave": true
   },
+  "languageserver": {
+    "ty": {
+      "command": "uv",
+      "args": ["run", "ty", "server"],
+      "filetypes": ["python"],
+      "rootPatterns": ["pyproject.toml"]
+    }
+  },
   "python.analysis.autoSearchPaths": true,
-  "python.analysis.typeCheckingMode": "basic",
+  "python.analysis.typeCheckingMode": "off",
   "python.analysis.useLibraryCodeForTypes": true,
   "python.formatting.provider": "ruff",
   "python.linting.ruffEnabled": true,
-  "python.linting.mypyEnabled": true,
   "python.linting.flake8Enabled": false,
   "python.linting.pyflakesEnabled": false,
   "python.linting.pycodestyleEnabled": false,

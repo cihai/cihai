@@ -14,7 +14,7 @@ The project uses the following tools and technologies:
 - **ruff** - Fast Python linter and formatter
 - **py.test** - Testing framework
   - **pytest-watcher** - Continuous test runner
-- **mypy** - Static type checking
+- **ty** - Static type checking
 - **doctest** - Testing code examples in documentation
 
 ## 1. Start with Formatting
@@ -62,7 +62,7 @@ uv run ruff check . --fix --show-fixes
 Check typings:
 
 ```
-uv run mypy
+uv run ty check --error-on-warning
 ```
 
 ## 5. Verify Tests Again

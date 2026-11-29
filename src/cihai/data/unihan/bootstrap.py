@@ -30,12 +30,12 @@ def bootstrap_unihan(
         options = {}
 
     """Download, extract and import unihan to database."""
-    options = merge_dict(
+    merged_options = merge_dict(
         UNIHAN_ETL_DEFAULT_OPTIONS.copy(),
         options if isinstance(options, dict) else dataclasses.asdict(options),
     )
 
-    unihan_pkgr = unihan.Packager(options)
+    unihan_pkgr = unihan.Packager(merged_options)
     unihan_pkgr.download()
     data = unihan_pkgr.export()
     table = create_unihan_table(UNIHAN_FIELDS, metadata)

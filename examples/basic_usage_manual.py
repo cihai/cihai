@@ -6,6 +6,7 @@ from __future__ import annotations
 import logging
 
 from cihai.core import Cihai
+from cihai.data.unihan.dataset import is_unihan_row
 
 log = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO, format="%(message)s")
@@ -24,13 +25,15 @@ def run(unihan_options: dict[str, object] | None = None) -> None:
 
     query = c.unihan.lookup_char("㐭")
     glyph = query.first()
-    assert glyph is not None
+    assert is_unihan_row(glyph)
     log.info(f"lookup for 㐭: {glyph.kDefinition}")
 
     query = c.unihan.reverse_char("granary")
-    log.info(
-        'matches for "granary": {} '.format(", ".join([glph.char for glph in query])),
-    )
+    characters = []
+    for match in query:
+        assert is_unihan_row(match)
+        characters.append(match.char)
+    log.info('matches for "granary": %s ', ", ".join(characters))
 
 
 if __name__ == "__main__":

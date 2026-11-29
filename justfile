@@ -100,22 +100,15 @@ watch-ruff:
 vulture:
     uv run vulture src/cihai
 
-# Run mypy type checker
+# Check Python types
 [group: 'lint']
-mypy:
-    uv run mypy $({{ py_files }})
+ty:
+    uv run ty check --error-on-warning
 
-# Watch files and run mypy on change
+# Check Python types on change
 [group: 'lint']
-watch-mypy:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    if command -v entr > /dev/null; then
-        {{ py_files }} | entr -c just mypy
-    else
-        just mypy
-        just _entr-warn
-    fi
+watch-ty:
+    uv run ty check --error-on-warning --watch
 
 # Format markdown files with prettier
 [group: 'format']
