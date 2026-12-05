@@ -15,6 +15,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check declared workarounds
+        uses: libtmux/.github/actions/check-workarounds@22703e1b8ee1c176ca72d9ffc9520f2ca0ce3a85 # main
+
       - name: Install uv
         uses: astral-sh/setup-uv@v10.2.0
         with:

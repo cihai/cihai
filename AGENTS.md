@@ -26,6 +26,8 @@ was asked for.
 
 ## Which policy applies
 
+- Architecture boundaries, module ownership, rejected patterns, and review
+  criteria: [REVIEW.md](REVIEW.md)
 - Documentation, user-facing text, `CHANGES`, commit messages, docstrings,
   source comments, and log messages:
   [.github/WRITING.md](.github/WRITING.md)
@@ -47,6 +49,8 @@ stated twice, the file listed above is the one that governs.
   for every change to the public API, CLI, configuration, or output.
 - A passing gate is evidence only once it has been shown capable of
   failing. Pair a new test with a deliberate break that proves it bites.
+- Keep `AGENTS.md` (with `CLAUDE.md` symlinked to it) as the single agent
+  entrypoint; do not reintroduce `.cursor/rules` or `.windsurfrules`.
 
 cihai bootstraps UNIHAN into one local SQL database per `Cihai` instance;
 tests and doctests redirect `HOME` and XDG paths to a temporary location so
