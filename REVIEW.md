@@ -72,13 +72,13 @@ why that case fails.
    without mocking the owning module under test.
 2. Run the production-only revert check (for behavioral changes),
    `uv run ruff check .`, `uv run ruff format . --check`,
-   `uv run ty check --error-on-warning`, `uv run pytest`, and
-   `scripts/check_workarounds.py`.
+   `uv run ty check --error-on-warning`, `uv run pytest`, and the shared
+   `check-workarounds` action in CI.
 3. Require temporary upstream workarounds to be declared in
    `.github/workarounds.toml` with a pinned issue URL, a
    `pypi:<pkg>>=<version>` removal predicate (or `issue_only = true` with
-   `reason_no_lock`), and the workaround `id` cited in source, verified by
-   `scripts/check_workarounds.py`.
+   `reason_no_lock`), and the workaround `id` cited in source, verified by the
+   shared `check-workarounds` action in CI.
 4. Emit `BLOCK` or `NO FINDINGS` (plus optional non-blocking `NOTE` items).
    Every `BLOCK` must cite the file and rule or failing input and state a
    concrete test, command, or code observation that would prove the finding

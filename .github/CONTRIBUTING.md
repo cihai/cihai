@@ -82,10 +82,16 @@ removes a test, are in
 [WRITING.md](WRITING.md#documented-examples-that-run).
 
 Check declared upstream workarounds in `.github/workarounds.toml` against
-`uv.lock`:
+`uv.lock`.
+
+CI runs the shared
+[check-workarounds](https://github.com/libtmux/.github/tree/main/actions/check-workarounds)
+action for this. To run it locally, set `CHECK_WORKAROUNDS` to
+`actions/check-workarounds/check_workarounds.py` in a checkout of
+`libtmux/.github`:
 
 ```console
-$ PYTHONDONTWRITEBYTECODE=1 uv run python -B scripts/check_workarounds.py
+$ python3 -B "${CHECK_WORKAROUNDS:?path to check_workarounds.py}" --root .
 ```
 
 Before claiming a test or a gate works, show it failing. A gate that has
