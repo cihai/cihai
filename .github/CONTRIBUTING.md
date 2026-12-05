@@ -141,29 +141,40 @@ and keep the test loop fast with `ptw`.
 
 ### Verifying test bite
 
-For bug fixes and behavioral changes, restore modified non-test production
-files to `origin/master` (or `<pre_fix_head>` when fixing a defect introduced
-earlier in the same pull request) and remove newly added production files
-temporarily, confirm `pytest` fails inside the real owner call, then restore
-`HEAD` and run the suite:
+For bug fixes and behavioral changes, show that the regression test fails
+inside the real owner call once modified non-test production files are back at
+`origin/master` (or `<pre_fix_head>` when fixing a defect introduced earlier in
+the same pull request) and newly added production files are gone:
 
 ```console
-$ mapfile -t mod_py < <(
-    git diff --name-only -M --diff-filter=MDR origin/master..HEAD -- '*.py' |
-      rg -v '(^|/)tests?/|(^|/)conftest\.py$|(^|/)test_[^/]*\.py$|_test\.py$'
-  ) &&
-  mapfile -t add_py < <(
-    git diff --name-only -M --diff-filter=A origin/master..HEAD -- '*.py' |
-      rg -v '(^|/)tests?/|(^|/)conftest\.py$|(^|/)test_[^/]*\.py$|_test\.py$'
-  ) &&
-  test -n "${mod_py[*]}${add_py[*]}" &&
-  { [ -z "${mod_py[*]}" ] ||
-      git restore --source=origin/master --worktree -- "${mod_py[@]}"; } &&
-  { [ -z "${add_py[*]}" ] || rm -f -- "${add_py[@]}"; } &&
-  ! uv run pytest -x &&
-  git restore --source=HEAD --worktree -- "${mod_py[@]}" "${add_py[@]}" &&
-  uv run pytest
+$ : "${BITE_TEST:?set BITE_TEST to the regression test}" && \
+  wt=$(mktemp -d) && \
+  git worktree add --quiet --detach "$wt" HEAD && \
+  ( cd "$wt" && \
+    base=${BITE_BASE:-origin/master} && \
+    git diff --name-only --no-renames "$base" HEAD | \
+    grep -E '\.py$' | \
+    grep -Ev '(^|/)tests?/|(^|/)conftest\.py$|(^|/)test_[^/]*\.py$|_test\.py$' \
+      > bite.files && \
+    git restore --source="$base" --worktree \
+      --pathspec-from-file=bite.files && \
+    { uv run pytest -rf "$BITE_TEST" 2>&1 | tee bite.log; \
+      grep -E '^FAILED ' bite.log | \
+        grep -F -- "$BITE_TEST" | \
+        grep -Ev 'ImportError|ModuleNotFoundError'; } ); \
+  bite=$?; \
+  git worktree remove --force "$wt"; \
+  test "$bite" -eq 0
 ```
+
+This runs in a disposable `git worktree` at `HEAD`, so the checkout and any
+uncommitted edit stay untouched; commit the change first. Set `BITE_TEST` to a
+pytest node id such as `tests/test_x.py::test_name`. `BITE_BASE` defaults to
+`origin/master`; set it to the pre-fix commit when the defect was introduced
+earlier in the same pull request. The command succeeds only when the runner
+reports that test as failed, and it prints the failure line. A missing runner,
+a build error or an import error prints no such line, so it is not a bite.
+Check that the printed failure is the assertion that describes the defect.
 
 ## Documentation
 
