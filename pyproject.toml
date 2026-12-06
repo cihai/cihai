@@ -38,15 +38,7 @@ keywords = [
   "languages",
   "study",
 ]
-homepage = "https://cihai.git-pull.com"
 readme = "README.md"
-packages = [
-  { include = "*", from = "src" },
-]
-include = [
-  { path = "examples", format = "sdist" },
-  { path = "tests", format = "sdist" },
-]
 dependencies = [
   "appdirs",
   "PyYAML~=6.0",
@@ -55,10 +47,11 @@ dependencies = [
 ]
 
 [project.urls]
-"Bug Tracker" = "https://github.com/cihai/cihai/issues"
+Homepage = "https://cihai.git-pull.com"
 Documentation = "https://cihai.git-pull.com"
 Repository = "https://github.com/cihai/cihai"
-"Release notes" = "https://github.com/cihai/cihai/blob/master/CHANGES"
+Changelog = "https://cihai.git-pull.com/history.html"
+Issues = "https://github.com/cihai/cihai/issues"
 "Q & A" = "https://github.com/cihai/cihai/discussions"
 
 [dependency-groups]
