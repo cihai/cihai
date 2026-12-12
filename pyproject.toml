@@ -73,7 +73,7 @@ dev = [
   "pytest-cov",
   # Lint
   "ruff>=0.17.3",
-  "ty==1.2.0",
+  "ty==1.4.0",
   # Annotations
   "types-appdirs",
   "types-colorama",
@@ -101,7 +101,7 @@ coverage =[
 ]
 lint = [
   "ruff>=0.17.3",
-  "ty==1.2.0",
+  "ty==1.4.0",
 ]
 typings = [
   "types-appdirs",
