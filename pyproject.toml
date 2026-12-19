@@ -142,6 +142,8 @@ sphinx-ux-badges = false
 
 # Use the pinned checker in CI as soon as it is released.
 ty = false
+# Adopt ruff releases immediately, bypassing the global cooldown.
+ruff = false
 
 [tool.ty.environment]
 python-version = "3.11"
