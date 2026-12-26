@@ -41,6 +41,27 @@ UNIHAN queries now expose SQLAlchemy’s reflected row type. Use `is_unihan_row(
 
 cihai now requires Python 3.11 or newer. Python 3.10 reached end of life in October 2026, and the test matrix now covers Python 3.11 and 3.15.
 
+#### Minimum `unihan-etl>=0.44.0` (was `>=0.43.0`) (#415)
+
+This bump does not change what the default UNIHAN import returns. If you set
+your own `input_files`, `kRSUnicode` and `kTotalStrokes` now need
+`Unihan_IRGSources.txt`, and `kCihaiT` needs `Unihan_DictionaryIndices.txt`.
+
+```yaml
+# Before
+unihan_options:
+  fields: ['kRSUnicode']
+  input_files: ['Unihan_RadicalStrokeCounts.txt']
+
+# After
+unihan_options:
+  fields: ['kRSUnicode']
+  input_files: ['Unihan_IRGSources.txt']
+```
+
+See the
+[unihan-etl 0.44.0 release notes](https://unihan-etl.git-pull.com/history/#unihan-etl-0-44-0-2026-12-26).
+
 ### Fixes
 
 #### `kCihaiT` has values again (#414)

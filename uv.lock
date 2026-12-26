@@ -319,7 +319,7 @@ requires-dist = [
     { name = "appdirs" },
     { name = "pyyaml", specifier = "~=6.0" },
     { name = "sqlalchemy", specifier = "~=2.0" },
-    { name = "unihan-etl", specifier = "~=0.43.0" },
+    { name = "unihan-etl", specifier = "~=0.44.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1531,7 +1531,7 @@ sdist = { url = "https://files.pythonhosted.org/packages/6f/a4/691ab63b17505a260
 
 [[package]]
 name = "unihan-etl"
-version = "0.43.0"
+version = "0.44.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "appdirs" },
@@ -1539,9 +1539,9 @@ dependencies = [
     { name = "unicodecsv" },
     { name = "zhon" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/11/41/c6243a6cb3dee9864e9d9abead530271d25d5939d2b5e9f4018e87a086d4/unihan_etl-0.43.0.tar.gz", hash = "sha256:5dccff231b545196a2be21607975aca61e26ed1e2738e73ae956f851e81b4a2a", size = 353087, upload-time = "2026-06-28T21:32:41.146Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5c/13/d1e36700b2f7118e9eedf5e815a73818c0ae9b29b7b6fa6cae69d6e94b20/unihan_etl-0.44.0.tar.gz", hash = "sha256:9f501825b668f34e4e53af3ac5132eafa55d148c9df49e59c1ff9be8e074c837", size = 383823, upload-time = "2026-12-26T12:02:03.69Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/df/76/2ce55bbca9afd70e27778dbc3f102c325815efca830c29859ddd0a704687/unihan_etl-0.43.0-py3-none-any.whl", hash = "sha256:b5b8f0b012ddaec49dd3fe87853aa66a9cf3c8f511c2b504526d87c52389b452", size = 85801, upload-time = "2026-06-28T21:32:39.978Z" },
+    { url = "https://files.pythonhosted.org/packages/cb/da/c6fbc496e271e14376c4a96dbf446424fe41fd435b40587f00c505ec8741/unihan_etl-0.44.0-py3-none-any.whl", hash = "sha256:4cd5c6a857b3da97531cc66ea8d81f7c6bf46daf41aaef845925785f9f715f53", size = 89792, upload-time = "2026-12-26T12:02:02.195Z" },
 ]
 
 [[package]]
