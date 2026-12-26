@@ -43,6 +43,13 @@ cihai now requires Python 3.11 or newer. Python 3.10 reached end of life in Octo
 
 ### Fixes
 
+#### `kCihaiT` has values again (#414)
+
+`kCihaiT` was empty for every character, because cihai did not load
+`Unihan_DictionaryIndices.txt`, the file Unicode 15.0 and later publish it
+in. The default UNIHAN files now include it. Databases built with an
+earlier version keep the empty values until you delete and rebuild them.
+
 #### Extension guide example prints its lookups (#404)
 
 The custom-dataset example shown in {ref}`extend` passed each result to

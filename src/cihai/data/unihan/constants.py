@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 UNIHAN_FILES = [
+    "Unihan_DictionaryIndices.txt",
     "Unihan_DictionaryLikeData.txt",
     "Unihan_IRGSources.txt",
     "Unihan_NumericValues.txt",

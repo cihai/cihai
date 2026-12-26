@@ -12,7 +12,6 @@
 #	kAlternateTotalStrokes
 #	kCangjie
 #	kCheungBauer
-#	kCihaiT
 #	kFenn
 #	kFourCornerCode
 #	kGradeLevel
@@ -28,7 +27,6 @@
 U+3400	kCangjie	TM
 U+3400	kTotalStrokes	5
 U+3401	kCangjie	MOW
-U+3401	kCihaiT	37.103
 U+3401	kTotalStrokes	6
 U+3402	kCangjie	PPP
 U+3402	kTotalStrokes	6
@@ -37,11 +35,9 @@ U+3403	kTotalStrokes	3
 U+3404	kCangjie	JV
 U+3404	kTotalStrokes	3
 U+3405	kCangjie	K
-U+3405	kCihaiT	47.101
 U+3405	kPhonetic	954 1156
 U+3405	kTotalStrokes	2
 U+3406	kCangjie	HSMS
-U+3406	kCihaiT	47.405
 U+3406	kTotalStrokes	6
 U+3407	kCangjie	KNN
 U+3407	kTotalStrokes	3
@@ -54,7 +50,6 @@ U+340A	kTotalStrokes	4
 U+340B	kCangjie	GN
 U+340B	kTotalStrokes	4
 U+340C	kCangjie	OPD
-U+340C	kCihaiT	55.301
 U+340C	kPhonetic	1471 1545
 U+340C	kTotalStrokes	5
 U+340D	kCangjie	BN
@@ -120,12 +115,10 @@ U+342A	kTotalStrokes	6
 U+342B	kCangjie	YUK
 U+342B	kTotalStrokes	6
 U+342C	kCangjie	YIHU
-U+342C	kCihaiT	78.401
 U+342C	kFenn	871P
 U+342C	kPhonetic	779
 U+342C	kTotalStrokes	7
 U+342D	kCangjie	YWR
-U+342D	kCihaiT	79.401
 U+342D	kTotalStrokes	8
 U+342E	kCangjie	YCTTV
 U+342E	kTotalStrokes	13
@@ -134,14 +127,12 @@ U+342F	kTotalStrokes	17
 U+3430	kCangjie	OR
 U+3430	kTotalStrokes	5
 U+3431	kCangjie	OHHH
-U+3431	kCihaiT	88.202
 U+3431	kFenn	281K
 U+3431	kPhonetic	65 1101
 U+3431	kTotalStrokes	5
 U+3432	kCangjie	OK
 U+3432	kTotalStrokes	5
 U+3433	kCangjie	OMU
-U+3433	kCihaiT	88.201
 U+3433	kPhonetic	963
 U+3433	kTotalStrokes	5
 U+3434	kCangjie	ONI
@@ -157,7 +148,6 @@ U+3438	kTotalStrokes	6
 U+3439	kCangjie	OOMN
 U+3439	kTotalStrokes	6
 U+343A	kCangjie	OOO
-U+343A	kCihaiT	93.502
 U+343A	kTotalStrokes	6
 U+343B	kCangjie	OOB
 U+343B	kTotalStrokes	6
@@ -178,7 +168,6 @@ U+3442	kTotalStrokes	7
 U+3443	kCangjie	OVIS
 U+3443	kTotalStrokes	7
 U+3444	kCangjie	OWYI
-U+3444	kCihaiT	100.205
 U+3444	kPhonetic	916
 U+3444	kTotalStrokes	7
 U+3445	kCangjie	OOYM
@@ -246,7 +235,6 @@ U+3463	kTotalStrokes	10
 U+3464	kCangjie	OTW
 U+3464	kTotalStrokes	11
 U+3465	kCangjie	OAPH
-U+3465	kCihaiT	111.302
 U+3465	kTotalStrokes	10
 U+3466	kCangjie	OISK
 U+3466	kTotalStrokes	10
@@ -278,10 +266,8 @@ U+3472	kTotalStrokes	11
 U+3473	kCangjie	OPUU
 U+3473	kTotalStrokes	12
 U+3474	kCangjie	OSME
-U+3474	kCihaiT	121.506
 U+3474	kTotalStrokes	12
 U+3475	kCangjie	OKOK
-U+3475	kCihaiT	121.502
 U+3475	kTotalStrokes	12
 U+3476	kCangjie	OOND
 U+3476	kTotalStrokes	12
@@ -300,15 +286,12 @@ U+347C	kTotalStrokes	13
 U+347D	kCangjie	OFBG
 U+347D	kTotalStrokes	13
 U+347E	kCangjie	OBYR
-U+347E	kCihaiT	123.501
 U+347E	kTotalStrokes	13
 U+347F	kCangjie	OVVD
-U+347F	kCihaiT	124.401
 U+347F	kTotalStrokes	13
 U+3480	kCangjie	OYCB
 U+3480	kTotalStrokes	13
 U+3481	kCangjie	OWGJ
-U+3481	kCihaiT	124.603
 U+3481	kTotalStrokes	13
 U+3482	kCangjie	OTJA
 U+3482	kTotalStrokes	14
@@ -327,7 +310,6 @@ U+3488	kTotalStrokes	14
 U+3489	kCangjie	OFBD
 U+3489	kTotalStrokes	14
 U+348A	kCangjie	OSIM
-U+348A	kCihaiT	126.602
 U+348A	kTotalStrokes	14
 U+348B	kCangjie	OTCL
 U+348B	kTotalStrokes	14
@@ -371,10 +353,8 @@ U+349E	kCangjie	OUOS
 U+349E	kPhonetic	312
 U+349E	kTotalStrokes	17
 U+349F	kCangjie	OYSV
-U+349F	kCihaiT	130.402
 U+349F	kTotalStrokes	18
 U+34A0	kCangjie	OYEM
-U+34A0	kCihaiT	130.501
 U+34A0	kPhonetic	415
 U+34A0	kTotalStrokes	18
 U+34A1	kCangjie	OBUF
@@ -394,7 +374,6 @@ U+34A7	kTotalStrokes	21
 U+34A8	kCangjie	OHXU
 U+34A8	kTotalStrokes	21
 U+34A9	kCangjie	OVOI
-U+34A9	kCihaiT	131.202
 U+34A9	kTotalStrokes	23
 U+34AA	kCangjie	OSSO
 U+34AA	kTotalStrokes	26
@@ -416,7 +395,6 @@ U+34B2	kCangjie	OA
 U+34B2	kPhonetic	247
 U+34B2	kTotalStrokes	6
 U+34B3	kCangjie	BLOO
-U+34B3	kCihaiT	145.601
 U+34B3	kTotalStrokes	7
 U+34B4	kCangjie	OUU
 U+34B4	kTotalStrokes	7
@@ -428,7 +406,6 @@ U+34B7	kCangjie	BOMC
 U+34B7	kPhonetic	475
 U+34B7	kTotalStrokes	7
 U+34B8	kCangjie	TPHO
-U+34B8	kCihaiT	162.601
 U+34B8	kFenn	288P
 U+34B8	kPhonetic	155 1257
 U+34B8	kTotalStrokes	9
@@ -440,17 +417,14 @@ U+34BB	kCangjie	ABUU
 U+34BB	kTotalStrokes	11
 U+34BC	kCangjie	TLBO
 U+34BC	kCheungBauer	055/08;TLBO;mang4
-U+34BC	kCihaiT	165.501
 U+34BC	kFenn	563P
 U+34BC	kPhonetic	928
 U+34BC	kTotalStrokes	11
 U+34BD	kCangjie	AFQU
 U+34BD	kTotalStrokes	12
 U+34BE	kCangjie	AYSD
-U+34BE	kCihaiT	165.502
 U+34BE	kTotalStrokes	13
 U+34BF	kCangjie	AYBG
-U+34BF	kCihaiT	165.601
 U+34BF	kTotalStrokes	22
 U+34C0	kCangjie	BY
 U+34C0	kTotalStrokes	4
@@ -498,7 +472,6 @@ U+34D4	kTotalStrokes	12
 U+34D5	kCangjie	IMIHF
 U+34D5	kTotalStrokes	12
 U+34D6	kCangjie	IMWTJ
-U+34D6	kCihaiT	170.105
 U+34D6	kTotalStrokes	13
 U+34D7	kCangjie	IMQHF
 U+356C	kCheungBauer	030/04;;gung1
