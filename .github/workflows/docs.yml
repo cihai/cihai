@@ -30,6 +30,7 @@ jobs:
             docs:
               - 'docs/**'
               - 'examples/**'
+              - '.github/workflows/docs.yml'
             python_files:
               - 'src/cihai/**'
               - pyproject.toml
