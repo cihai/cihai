@@ -27,13 +27,19 @@ $ uv add cihai --prerelease allow
 $ uvx --from 'cihai' --prerelease allow python -c "import cihai; print(cihai.__version__)"
 ```
 
-## cihai 0.39.x (unreleased)
+## cihai 0.40.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
-UNIHAN queries now expose SQLAlchemy’s reflected row type. Use `is_unihan_row()` to access character fields and `VariantRow` to recognize rows with the variants plugin. Installing cihai no longer pulls in mypy through its SQLAlchemy dependency. ([#409](https://github.com/cihai/cihai/pull/409))
+## cihai 0.39.0 (2026-12-26)
+
+cihai 0.39.0 returns `kCihaiT` values again, which 0.38.0 left empty for every
+character, and moves to unihan-etl 0.44.0, whose fields match Unicode 17.0.
+Installing cihai no longer brings in mypy, and UNIHAN query results have row
+types that type checkers understand. Before upgrading, note that Python 3.11 is
+the new minimum. Delete and rebuild an existing database to fill in `kCihaiT`.
 
 ### Breaking changes
 
@@ -61,6 +67,21 @@ unihan_options:
 
 See the
 [unihan-etl 0.44.0 release notes](https://unihan-etl.git-pull.com/history/#unihan-etl-0-44-0-2026-12-26).
+
+### Dependencies
+
+#### Installing cihai no longer pulls in mypy (#409)
+
+cihai now depends on `sqlalchemy~=2.0` without its `mypy` extra. The supported
+SQLAlchemy versions are the same.
+
+### What's new
+
+#### Row types for UNIHAN queries (#409)
+
+UNIHAN queries now expose SQLAlchemy's reflected row type. Use
+`is_unihan_row()` to access character fields and `VariantRow` to recognize rows
+with the variants plugin. Both are in `cihai.data.unihan.dataset`.
 
 ### Fixes
 
@@ -101,7 +122,7 @@ review.
 #### CI actions updated to current majors
 
 Workflow actions moved to their current major releases: `actions/checkout` v7,
-`actions/cache` v6, `astral-sh/setup-uv` v9.0.0, `codecov/codecov-action` v7,
+`actions/cache` v6, `astral-sh/setup-uv` v10, `codecov/codecov-action` v7,
 and `dorny/paths-filter` v4. Workflow behavior is unchanged, though setup-uv no
 longer prunes the uv cache, so the first run after this repopulates it.
 
@@ -112,7 +133,12 @@ layout now say what each one holds. They previously reached the rendered API
 reference as "Alias for field number 0" or as a bare name carrying only its
 type.
 
-#### Minimum `ruff>=0.16.0` (was unpinned) (#404)
+#### ty replaces mypy for type checks (#409)
+
+`uv run ty check --error-on-warning` is the type-checking gate locally and in
+CI.
+
+#### Minimum `ruff>=0.17.8` (was unpinned) (#404)
 
 Contributors and CI now resolve the same ruff, so `just ruff` and
 `just ruff-format` report what the build reports instead of varying with
