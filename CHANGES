@@ -33,6 +33,25 @@ $ uvx --from 'cihai' --prerelease allow python -c "import cihai; print(cihai.__v
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+### What's new
+
+#### Look up old and new Japanese forms of a character (#419)
+
+`kJapaneseNewVariant` gives the modern Japanese form of an old character, such
+as 乗 for 乘. `kJapaneseOldVariant` gives the old forms of a modern one, such as
+瓣, 辨, and 辯 for 弁. Both fields are new in Unicode 18.0.
+
+### Fixes
+
+#### Existing databases are rebuilt when the fields change (#419)
+
+`bootstrap()` now replaces a database made by an older cihai instead of stopping
+with an `IntegrityError`. It downloads UNIHAN again to fill in the new fields,
+and keeps the old data if the rebuild fails.
+
+cihai 0.40.0 and older cannot open a rebuilt database. To go back, delete it and
+bootstrap again.
+
 ## cihai 0.40.0 (2026-12-26)
 
 cihai 0.40.0 moves to unihan-etl 0.45.0, whose fields match Unicode 18.0.
