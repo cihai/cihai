@@ -3,6 +3,11 @@
 from __future__ import annotations
 
 import typing as t
+import zipfile
+
+import pytest
+import sqlalchemy
+from sqlalchemy.exc import StatementError
 
 from cihai.core import Cihai
 from cihai.data.unihan import bootstrap
@@ -38,3 +43,62 @@ def test_bootstrap_loads_kCihaiT(
     matches = c.unihan.reverse_char("37.103").all()
 
     assert [row.char for row in matches if is_unihan_row(row)] == ["\u3401"]
+
+
+def make_outdated_database(url: str, unihan_options: dict[str, object]) -> None:
+    """Create a database with a retired field in place of a current one."""
+    c = Cihai(config={"database": {"url": url}})
+    c.unihan.bootstrap(unihan_options)
+    with c.sql.engine.begin() as conn:
+        conn.execute(
+            sqlalchemy.text(
+                'ALTER TABLE "Unihan" RENAME COLUMN "kZVariant" TO "kRetired"'
+            )
+        )
+    c.sql.engine.dispose()
+
+
+def test_bootstrap_rebuilds_outdated_database(
+    tmpdb_file: pathlib.Path,
+    zip_path: pathlib.Path,
+    unihan_options: dict[str, object],
+) -> None:
+    """A database with other fields is rebuilt from a fresh download."""
+    url = f"sqlite:///{tmpdb_file}"
+    make_outdated_database(url, unihan_options)
+    # A later release, while the first download is still in the cache.
+    with zipfile.ZipFile(zip_path) as zf:
+        release = {name: zf.read(name) for name in zf.namelist()}
+    release["Unihan_Variants.txt"] += b"U+5B57\tkZVariant\tU+5B56\n"
+    with zipfile.ZipFile(zip_path, "w") as zf:
+        for name, content in release.items():
+            zf.writestr(name, content)
+
+    c = Cihai(config={"database": {"url": url}})
+    assert not c.unihan.is_bootstrapped
+    c.unihan.bootstrap(unihan_options)
+
+    assert c.unihan.is_bootstrapped
+    assert [row.kZVariant for row in c.unihan.lookup_char("\u5b57")] == ["U+5B56"]
+    assert Cihai(config={"database": {"url": url}}).unihan.is_bootstrapped
+
+
+def test_failed_rebuild_keeps_outdated_database(
+    tmpdb_file: pathlib.Path,
+    unihan_options: dict[str, object],
+) -> None:
+    """A rebuild that stops partway leaves the old rows and stays pending."""
+    url = f"sqlite:///{tmpdb_file}"
+    make_outdated_database(url, unihan_options)
+
+    c = Cihai(config={"database": {"url": url}})
+    rows = c.unihan.reverse_char("U+").count()
+    assert rows
+    # Expanded values are lists and dicts, which the table cannot store.
+    with pytest.raises(StatementError, match="INSERT INTO"):
+        c.unihan.bootstrap({**unihan_options, "expand": True, "fields": ["kMandarin"]})
+
+    assert not c.unihan.is_bootstrapped
+    reopened = Cihai(config={"database": {"url": url}})
+    assert not reopened.unihan.is_bootstrapped
+    assert reopened.unihan.reverse_char("U+").count() == rows

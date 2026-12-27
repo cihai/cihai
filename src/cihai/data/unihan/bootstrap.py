@@ -25,7 +25,12 @@ def bootstrap_unihan(
     metadata: sqlalchemy.sql.schema.MetaData,
     options: dict[str, object] | UnihanOptions | None = None,
 ) -> None:
-    """UNIHAN bootstrap script (download from web, import to database)."""
+    """UNIHAN bootstrap script (download from web, import to database).
+
+    An existing table whose columns differ from :data:`UNIHAN_FIELDS` is replaced.
+    That downloads UNIHAN again, since the cached copy can predate a new field,
+    unless ``options`` sets ``cache``. If the rebuild fails, the old table stays.
+    """
     if options is None:
         options = {}
 
@@ -35,9 +40,26 @@ def bootstrap_unihan(
         options if isinstance(options, dict) else dataclasses.asdict(options),
     )
 
+    outdated = None if is_bootstrapped(metadata) else metadata.tables.get(TABLE_NAME)
+    merged_options.setdefault("cache", outdated is None)
+
     unihan_pkgr = unihan.Packager(merged_options)
     unihan_pkgr.download()
     data = unihan_pkgr.export()
+
+    if outdated is not None:
+        table = create_unihan_table(UNIHAN_FIELDS, sqlalchemy.MetaData())
+        with engine.begin() as conn:
+            if conn.dialect.name == "sqlite":
+                # sqlite3 opens a transaction for the insert, but not for DDL.
+                conn.exec_driver_sql("BEGIN")
+            outdated.drop(conn)
+            table.create(conn)
+            conn.execute(sqlalchemy.insert(table), data)
+        metadata.remove(outdated)
+        create_unihan_table(UNIHAN_FIELDS, metadata)
+        return
+
     table = create_unihan_table(UNIHAN_FIELDS, metadata)
 
     metadata.create_all(engine)
