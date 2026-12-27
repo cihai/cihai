@@ -33,6 +33,13 @@ $ uvx --from 'cihai' --prerelease allow python -c "import cihai; print(cihai.__v
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
 
+### Dependencies
+
+#### `unihan-etl` 0.45.0 matches Unicode 18.0 (#418)
+
+Minimum `unihan-etl~=0.45.0` (was `~=0.44.0`). This bump does not change what
+the default UNIHAN import returns, and existing databases keep working.
+
 ## cihai 0.39.0 (2026-12-26)
 
 cihai 0.39.0 returns `kCihaiT` values again, which 0.38.0 left empty for every
