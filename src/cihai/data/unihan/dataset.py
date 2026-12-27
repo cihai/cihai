@@ -58,7 +58,11 @@ class Unihan(Dataset, SQLAlchemyMixin):
     untagged_vars: Callable[[str], Iterator[t.Any]]
 
     def bootstrap(self, options: dict[str, object] | None = None) -> None:
-        """Fetch, extract, import UNIHAN to DB, and initialize DB mapping."""
+        """Fetch, extract, import UNIHAN to DB, and initialize DB mapping.
+
+        A database whose fields differ from this version's is rebuilt from a fresh
+        download. If the rebuild fails, the old data stays in place.
+        """
         if options is None:
             options = {}
 
@@ -136,6 +140,9 @@ class Unihan(Dataset, SQLAlchemyMixin):
     @property
     def is_bootstrapped(self) -> bool:
         """Return True if UNIHAN and database is set up.
+
+        False for a database whose fields differ from this version's, which
+        :meth:`bootstrap` rebuilds.
 
         Returns
         -------
