@@ -27,11 +27,17 @@ $ uv add cihai --prerelease allow
 $ uvx --from 'cihai' --prerelease allow python -c "import cihai; print(cihai.__version__)"
 ```
 
-## cihai 0.40.x (unreleased)
+## cihai 0.41.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
+
+## cihai 0.40.0 (2026-12-26)
+
+cihai 0.40.0 moves to unihan-etl 0.45.0, whose fields match Unicode 18.0.
+Lookups return the same data as with 0.39.0, and existing databases keep
+working.
 
 ### Dependencies
 
