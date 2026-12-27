@@ -27,11 +27,18 @@ $ uv add cihai --prerelease allow
 $ uvx --from 'cihai' --prerelease allow python -c "import cihai; print(cihai.__version__)"
 ```
 
-## cihai 0.41.x (unreleased)
+## cihai 0.42.x (unreleased)
 
 <!-- KEEP THIS PLACEHOLDER - DO NOT REMOVE OR MODIFY THIS LINE -->
 _Notes on the upcoming release will go here._
 <!-- END PLACEHOLDER - ADD NEW CHANGELOG ENTRIES BELOW THIS LINE -->
+
+## cihai 0.41.0 (2026-12-26)
+
+cihai 0.41.0 adds two Japanese variant fields from Unicode 18.0, which link the
+old and new forms of a character. An existing database is rebuilt the next time
+you bootstrap, which downloads UNIHAN again. After that, cihai 0.40.0 and older
+cannot open it.
 
 ### What's new
 
