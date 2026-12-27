@@ -32,6 +32,10 @@ the next bootstrap downloads UNIHAN again and rebuilds it.
 
 ## Variants plugin
 
+The plugin turns a variant field into characters. `kJapaneseNewVariant` gives the modern Japanese
+form of an old one, such as 乗 for 乘. `kJapaneseOldVariant` gives the old forms of a modern one,
+such as 瓣, 辨, and 辯 for 弁.
+
 ```{eval-rst}
 .. autoclass:: cihai.data.unihan.dataset.UnihanVariants
    :members:

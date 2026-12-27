@@ -32,6 +32,8 @@ UNIHAN_FIELDS: list[str] = [
     "kHanyuPinlu",
     "kHanyuPinyin",
     "kJapaneseKun",
+    "kJapaneseNewVariant",
+    "kJapaneseOldVariant",
     "kJapaneseOn",
     "kKorean",
     "kMandarin",

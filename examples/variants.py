@@ -42,6 +42,12 @@ def run(unihan_options: dict[str, object] | None = None) -> None:
         namespace="variants",
     )
 
+    log.info("## kJapaneseNewVariant")
+    variant_list(c.unihan, "kJapaneseNewVariant")
+
+    log.info("## kJapaneseOldVariant")
+    variant_list(c.unihan, "kJapaneseOldVariant")
+
     log.info("## ZVariants")
     variant_list(c.unihan, "kZVariant")
 

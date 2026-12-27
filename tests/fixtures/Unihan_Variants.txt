@@ -9,6 +9,8 @@
 # For documentation, see http://www.unicode.org/reports/tr44/
 #
 # This file contains data on the following fields from the Unihan database:
+#	kJapaneseNewVariant
+#	kJapaneseOldVariant
 #	kSemanticVariant
 #	kSimplifiedVariant
 #	kSpecializedSemanticVariant
@@ -474,7 +476,9 @@ U+4E50	kTraditionalVariant	U+6A02
 U+4E54	kSemanticVariant	U+55AC<kFenn
 U+4E54	kTraditionalVariant	U+55AC
 U+4E55	kZVariant	U+864E
+U+4E57	kJapaneseOldVariant	U+4E58
 U+4E57	kZVariant	U+4E58
+U+4E58	kJapaneseNewVariant	U+4E57
 U+4E58	kZVariant	U+4E57
 U+4E5A	kSemanticVariant	U+96B1<kMatthews
 U+4E5D	kSemanticVariant	U+7396<kLau,kMatthews,kMeyerWempe
@@ -501,6 +505,7 @@ U+4E8A	kSemanticVariant	U+4E8B<kFenn
 U+4E8A	kZVariant	U+4E8B
 U+4E8B	kSemanticVariant	U+4E8A<kFenn
 U+340B	kSpoofingVariant	U+340A
+U+5F01	kJapaneseOldVariant	U+74E3 U+8FA8 U+8FAF
 U+2B738	kSpoofingVariant	U+53F1 U+20B9F
 U+277F1	kSpoofingVariant	U+277F5
 

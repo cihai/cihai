@@ -11,7 +11,7 @@ from sqlalchemy.exc import StatementError
 
 from cihai.core import Cihai
 from cihai.data.unihan import bootstrap
-from cihai.data.unihan.dataset import is_unihan_row
+from cihai.data.unihan.dataset import UnihanVariants, VariantRow, is_unihan_row
 
 if t.TYPE_CHECKING:
     import pathlib
@@ -43,6 +43,28 @@ def test_bootstrap_loads_kCihaiT(
     matches = c.unihan.reverse_char("37.103").all()
 
     assert [row.char for row in matches if is_unihan_row(row)] == ["\u3401"]
+
+
+def test_japanese_variants_link_old_and_new_forms(
+    tmpdb_file: pathlib.Path,
+    unihan_options: dict[str, object],
+) -> None:
+    """The variants plugin reads the Japanese fields in both directions."""
+    c = Cihai(config={"database": {"url": f"sqlite:///{tmpdb_file}"}})
+    c.unihan.bootstrap(unihan_options)
+    c.unihan.add_plugin(UnihanVariants, "variants")
+
+    def variants(char: str, field: str) -> list[str]:
+        row = c.unihan.lookup_char(char).one()
+        assert isinstance(row, VariantRow)
+        return list(row.untagged_vars(field))
+
+    # U+4E58	kJapaneseNewVariant	U+4E57
+    assert variants("乘", "kJapaneseNewVariant") == ["乗"]
+    # U+4E57	kJapaneseOldVariant	U+4E58
+    assert variants("乗", "kJapaneseOldVariant") == ["乘"]
+    # U+5F01	kJapaneseOldVariant	U+74E3 U+8FA8 U+8FAF
+    assert variants("弁", "kJapaneseOldVariant") == ["瓣", "辨", "辯"]
 
 
 def make_outdated_database(url: str, unihan_options: dict[str, object]) -> None:
